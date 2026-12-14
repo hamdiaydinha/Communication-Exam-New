@@ -1,0 +1,109 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Communication Exam – Topic Finder 2027</title><style>*{box-sizing:border-box}body{margin:0;background:#f1f5f9;color:#14243c;font:16px/1.5 system-ui}main{max-width:1100px;margin:auto;padding:20px}header{background:#14243c;color:white;padding:40px 25px;border-radius:22px}h1{font-size:clamp(30px,5vw,52px);line-height:1.1;margin:12px 0}h2{margin-top:32px}button,input,select,textarea{font:inherit;border:1px solid #b9c5d3;border-radius:9px;padding:10px;background:white;color:inherit}button{cursor:pointer}button.active,button.primary{background:#14243c;color:white}nav,.filters{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px}article,section.panel{background:white;border:1px solid #dce4ec;border-radius:15px;padding:20px}article h3{margin:8px 0}small{color:#52657a}article button{margin:6px 5px 0 0}details{margin:12px 0}summary{cursor:pointer;font-weight:600}label{display:block;margin:12px 0}textarea,input[type=text]{width:100%}textarea{min-height:80px}footer{margin:30px 0;color:#52657a} .tag{font-size:12px;font-weight:bold;color:#087e83;letter-spacing:1px} [hidden]{display:none!important}</style><main><header><small style="color:#a7dfe0">ENGLISH • COMMUNICATION EXAM 2027</small><h1>Find your topic.</h1><p>Start with something you love. Explore the English-speaking world. Ask a question worth exploring.</p></header><nav id="nav"></nav><section id="explore"><h2>Explore the topic library</h2><p>Explore the UK, USA, Commonwealth countries and other places with English-language connections, including Hong Kong. Choose an interest, a country or search for an idea. Open the guiding questions to think deeper.</p><div class="filters"><input id="search" type="search" placeholder="Search topics…" aria-label="Search topics"><select id="country" aria-label="Country"><option>All countries</option><option>USA</option><option>UK</option><option>UK & USA</option><option>India</option><option>New Zealand</option><option>South Africa</option><option>Australia</option><option>Canada</option><option>Caribbean</option><option>Hong Kong</option><option>Global / Commonwealth</option></select><select id="category" aria-label="Interest"></select></div><p id="count" aria-live="polite"></p><div id="cards" class="grid"></div></section><section id="upgrade" hidden><h2>Upgrade your topic</h2><p>Do not just describe something. Explain why it matters.</p><div id="examples" class="grid"></div></section><section id="favourites" hidden><h2>My favourites</h2><div id="saved" class="grid"></div></section><section id="proposal" hidden><h2>My topic proposal</h2><section class="panel"><label>My topic<input type="text" id="topic"></label><label>My main research question<textarea id="question"></textarea></label><label>Why am I interested in this topic?<textarea id="reason"></textarea></label><label>How is it connected to an English-speaking country or region?<textarea id="connection"></textarea></label><label>Three things I want to explain<textarea id="outline"></textarea></label><label>What can I discuss or compare?<textarea id="discussion"></textarea></label><h3>Topic check</h3><div id="checks"></div><p id="score"></p><button class="primary" id="download">Save proposal as text file</button> <button onclick="window.print()">Print / Save as PDF</button><p><small>Your work stays on this device. Submit your finished proposal to your teacher via IServ. Teacher approval is required.</small></p></section></section><footer>Topic Finder • Independent classroom tool • Suggested topics, not official exam requirements.</footer></main><script>
+const raw=`School & Education|USA|American high schools vs. German schools|How does school life differ?
+School & Education|UK|School uniforms|Should students wear uniforms?
+School & Education|USA|College sports|Why are college sports so important?
+School & Education|USA|Homeschooling|What are its advantages and disadvantages?
+School & Education|USA|Prom night|Why is prom important to teenagers?
+School & Education|UK|British boarding schools|How do they differ from ordinary schools?
+School & Education|UK & USA|School lunches|How can schools encourage healthy eating?
+Sports|USA|American football|Why is football so popular in the USA?
+Sports|UK|British football culture|How does football shape local identity?
+Sports|USA|The Super Bowl|Why is it more than a sports event?
+Sports|USA|The NBA|How has the NBA influenced global culture?
+Sports|UK|Women’s football in England|How has women’s football changed?
+Sports|UK|Wimbledon|Why is tradition important at Wimbledon?
+Sports|USA|Michael Jordan and sports marketing|How did Jordan change sports advertising?
+Music & Entertainment|USA|Taylor Swift and American society|How does her popularity influence fans and society?
+Music & Entertainment|USA|American rap music|How does rap express social issues?
+Music & Entertainment|USA|Hollywood|How does Hollywood shape our view of America?
+Music & Entertainment|UK|The Beatles|How did the Beatles change popular music?
+Music & Entertainment|UK|Harry Potter and British tourism|How do stories influence tourism?
+Music & Entertainment|USA|Elvis Presley|How did Elvis change American music culture?
+Music & Entertainment|UK & USA|Streaming services|How have British and American audiences changed their viewing habits?
+Gaming & Technology|USA|The American gaming industry|How has it influenced young people worldwide?
+Gaming & Technology|USA|GTA and American society|How does GTA represent American cities and culture?
+Gaming & Technology|USA|Silicon Valley|Why did it become a technology centre?
+Gaming & Technology|USA|American social media companies|How do they influence teenagers?
+Gaming & Technology|USA|NASA|Why does space exploration matter?
+Gaming & Technology|UK|British video game industry|How have British studios influenced gaming?
+Gaming & Technology|UK & USA|Artificial intelligence in schools|How should schools use AI responsibly?
+Society & Lifestyle|USA|The American Dream|Is the American Dream still possible for everyone?
+Society & Lifestyle|USA|Fast food culture|Why is fast food so popular and what are the consequences?
+Society & Lifestyle|USA|Gun culture|Why do Americans disagree about gun laws?
+Society & Lifestyle|USA|Car culture|Why do many Americans depend on cars?
+Society & Lifestyle|USA|American healthcare|What challenges do patients face?
+Society & Lifestyle|UK|The Royal Family|Does Britain still need a monarchy?
+Society & Lifestyle|UK|Multicultural London|How has migration shaped London?
+Society & Lifestyle|UK & USA|Growing up abroad|How does teenage life differ from Germany?
+History & Politics|USA|Martin Luther King and equal rights|How did his work influence American society?
+History & Politics|USA|The Civil Rights Movement|What changed and what challenges remain?
+History & Politics|UK|The British Empire|How does its history influence the world today?
+History & Politics|USA|Native American history|How have Native American communities preserved their cultures?
+History & Politics|USA|The Vietnam War and society|How did the war change American public opinion?
+History & Politics|USA|Immigration to the USA|How has immigration shaped American identity?
+History & Politics|UK|Northern Ireland|How has the peace process changed everyday life?
+History & Politics|UK|The Industrial Revolution|How did industrialisation change British life?
+Environment & Geography|USA|Tornado Alley|How do communities prepare for tornadoes?
+Environment & Geography|USA|Hurricanes|How do hurricanes affect American communities?
+Environment & Geography|USA|National parks|How can tourism and nature protection work together?
+Environment & Geography|USA|California water shortages|How can California save water?
+Environment & Geography|USA|California wildfires|How can communities reduce wildfire risks?
+Environment & Geography|UK|London public transport|How can public transport improve city life?
+Environment & Geography|UK|Coastal erosion in Britain|How can coastal communities adapt?
+Environment & Geography|UK|Renewable energy in Britain|What role can offshore wind play?
+Culture & Traditions|USA|Thanksgiving|Why do people have different views of Thanksgiving?
+Culture & Traditions|USA|Halloween|How has American Halloween influenced Germany?
+Culture & Traditions|UK|British humour|What makes British humour distinctive?
+Culture & Traditions|UK & USA|British vs. American English|Why do the two varieties differ?
+Culture & Traditions|UK|British tea culture|How has tea become part of British identity?
+Culture & Traditions|USA|American culture in Germany|How does American culture influence our daily lives?
+Culture & Traditions|UK|Notting Hill Carnival|How does the carnival celebrate cultural diversity?
+Culture & Traditions|USA|New York City|What opportunities and challenges do residents face?
+Culture & Traditions|UK|British Christmas traditions|How do British traditions differ from German ones?
+Society & Lifestyle|USA|American sports brands|How do brands influence young consumers?
+Society & Lifestyle|UK|Life in rural Britain|How does rural life compare with city life?
+Music & Entertainment|India|Bollywood vs. Hollywood|How do the two film industries tell different stories?
+Sports|India|Cricket and Indian identity|Why does cricket bring so many people together?
+Culture & Traditions|India|English in India|How does English connect people who speak different languages?
+Society & Lifestyle|India|Life in Mumbai|What opportunities and challenges do young people face in Mumbai?
+History & Politics|India|The British legacy in India|How has British rule influenced India today?
+Gaming & Technology|India|India's technology industry|How does technology create opportunities for young people?
+Culture & Traditions|New Zealand|Māori culture and identity|How is Māori culture kept alive today?
+Sports|New Zealand|Rugby and the All Blacks|How does rugby shape national identity?
+Culture & Traditions|New Zealand|The haka|What does the haka mean beyond sport?
+Environment & Geography|New Zealand|Sustainable tourism|How can visitors help protect New Zealand's natural environment?
+Music & Entertainment|New Zealand|The Lord of the Rings and tourism|How have films changed tourism in New Zealand?
+History & Politics|South Africa|Nelson Mandela and his legacy|How did Mandela help change South African society?
+Society & Lifestyle|South Africa|Life after apartheid|What has changed since apartheid ended and what challenges remain?
+Environment & Geography|South Africa|Wildlife conservation|How can tourism help protect wildlife?
+Culture & Traditions|South Africa|The Rainbow Nation|How can different cultures and languages build a shared identity?
+Sports|South Africa|Rugby and national unity|How can sport bring communities together?
+Environment & Geography|South Africa|Water shortages in Cape Town|How can cities prepare for water shortages?
+Culture & Traditions|Australia|Aboriginal and Torres Strait Islander cultures|How are Indigenous cultures and languages being preserved?
+Environment & Geography|Australia|The Great Barrier Reef|How can people protect the reef?
+Society & Lifestyle|Australia|Life in the Outback|How does distance affect everyday life and education?
+Sports|Australia|Australian surf culture|How does surfing influence Australian lifestyle?
+Environment & Geography|Australia|Bushfires|How can communities prepare for bushfires?
+School & Education|Australia|School in remote Australia|How can students learn when they live far from school?
+Sports|Canada|Ice hockey and Canadian identity|Why is ice hockey important to many Canadians?
+Society & Lifestyle|Canada|Multiculturalism in Canada|What opportunities and challenges come with cultural diversity?
+History & Politics|Canada|Indigenous peoples and reconciliation|How can Canada address the legacy of residential schools?
+Culture & Traditions|Canada|English and French in Canada|How does bilingualism shape everyday life?
+Society & Lifestyle|Canada|Canada vs. the USA|How do everyday life and social systems differ?
+Environment & Geography|Canada|Life in the Canadian Arctic|How does climate change affect northern communities?
+Music & Entertainment|Caribbean|Reggae and global culture|How has Jamaican reggae influenced music and society?
+History & Politics|Caribbean|The legacy of slavery in the Caribbean|How does this history influence Caribbean societies today?
+Environment & Geography|Caribbean|Tourism in the Caribbean|How can tourism benefit local communities without harming nature?
+Sports|Caribbean|West Indies cricket|How does cricket connect different Caribbean islands?
+Environment & Geography|Caribbean|Hurricanes in the Caribbean|How can island communities prepare for hurricanes?
+Culture & Traditions|Caribbean|Carnival in Trinidad and Tobago|How does carnival express history and cultural identity?
+History & Politics|Hong Kong|British influence on Hong Kong|How has British colonial history shaped Hong Kong?
+Culture & Traditions|Hong Kong|English in Hong Kong|What role does English play in education and business?
+Society & Lifestyle|Hong Kong|Living in a megacity|How does limited space affect everyday life?
+Culture & Traditions|Hong Kong|East meets West|How do different cultural traditions shape Hong Kong?
+Environment & Geography|Hong Kong|Public transport in Hong Kong|How can public transport improve life in a crowded city?
+History & Politics|Global / Commonwealth|The Commonwealth today|What connects Commonwealth countries and how do they cooperate?
+Culture & Traditions|Global / Commonwealth|English as a global language|What are the benefits and challenges of using English internationally?
+History & Politics|Global / Commonwealth|The legacy of the British Empire|How has colonial history shaped different countries?
+Sports|Global / Commonwealth|The Commonwealth Games|How can international sport connect different countries?`;
+const topics=raw.split('\n').map((s,id)=>{let [cat,country,title,q]=s.split('|');return {id,cat,country,title,q}});const $=id=>document.getElementById(id);let fav=[],draft={};try{fav=JSON.parse(localStorage.getItem('tf-fav')||'[]');draft=JSON.parse(localStorage.getItem('tf-draft')||'{}')}catch(e){}function store(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}const tabs={explore:'Explore topics',upgrade:'Upgrade your topic',favourites:'My favourites',proposal:'My proposal'};function show(id){Object.keys(tabs).forEach(k=>{$(k).hidden=k!==id; $('tab-'+k).classList.toggle('active',k===id)});if(id==='favourites')render();}Object.entries(tabs).forEach(([id,label])=>{let b=document.createElement('button');b.id='tab-'+id;b.textContent=label;b.onclick=()=>show(id);$('nav').append(b)});$('category').innerHTML='<option>All interests</option>'+[...new Set(topics.map(t=>t.cat))].map(c=>`<option>${c}</option>`).join('');function card(t){return `<article><div class="tag">${t.country} · ${t.cat}</div><h3>${t.title}</h3><p>${t.q}</p><details><summary>Guiding questions</summary><ol><li>${t.q}</li><li>What background information about this topic do we need?</li><li>What is a real example from ${t.country==='UK & USA'?'the UK or USA':t.country==='UK'?'the UK':t.country==='USA'?'the USA':t.country==='Caribbean'?'the Caribbean':t.country==='Global / Commonwealth'?'a relevant country':t.country}?</li><li>What different opinions or comparisons can you explain?</li><li>What is your own conclusion?</li></ol></details><button onclick="toggle(${t.id})">${fav.includes(t.id)?'★ Saved – remove':'☆ Save favourite'}</button><button onclick="choose(${t.id})">Use this topic</button></article>`}function render(){let q=$('search').value.toLowerCase(),c=$('country').value,a=$('category').value;let ts=topics.filter(t=>(c==='All countries'||t.country===c||(['UK','USA'].includes(c)&&t.country==='UK & USA'))&&(a==='All interests'||t.cat===a)&&Object.values(t).join(' ').toLowerCase().includes(q));$('count').textContent=ts.length+' topics found';$('cards').innerHTML=ts.map(card).join('')||'<p>No matching topics. Try another search.</p>';$('saved').innerHTML=topics.filter(t=>fav.includes(t.id)).map(card).join('')||'<p>No favourites yet. Explore the library and save topics you like.</p>'}function toggle(id){fav=fav.includes(id)?fav.filter(x=>x!==id):[...fav,id];store('tf-fav',fav);render()}function choose(id){if($('topic').value&&$('topic').value!==topics[id].title&&!confirm('Replace the topic and main question in your proposal?'))return;$('topic').value=topics[id].title;$('question').value=topics[id].q;save();show('proposal')}['search','country','category'].forEach(id=>$(id).addEventListener('input',render));const examples=[['Taylor Swift',18],['London',34],['GTA',22],['McDonald’s',29],['Michael Jordan',13],['Harry Potter',18],['Cars',31]];const pairs=[['Taylor Swift','Taylor Swift and American society'],['London','Multicultural London'],['GTA','GTA and American society'],['McDonald’s','Fast food culture in the USA'],['Michael Jordan','Michael Jordan and sports marketing'],['Harry Potter','Harry Potter and British tourism'],['Cars','American car culture vs. Germany'],['The Royal Family','Does Britain still need a monarchy?'],['Cricket','Cricket and Indian identity'],['Kangaroos','Wildlife conservation in Australia'],['Bob Marley','Reggae and global culture'],['The All Blacks','Rugby and national identity in New Zealand']];$('examples').innerHTML=pairs.map(([a,b])=>`<article><small>FROM A SIMPLE TOPIC</small><h3>${a}</h3><p>↓ Ask why, how or what impact.</p><div class="tag">BETTER TOPIC</div><h3>${b}</h3></article>`).join('');const fields=['topic','question','reason','connection','outline','discussion'];const checks=['My topic has a clear connection to the English-speaking world.','I can explain why it matters.','I can give real examples.','I can compare or discuss different views.','I can express my own opinion.','I can answer questions about it.'];$('checks').innerHTML=checks.map((s,i)=>`<label><input type="checkbox" id="check${i}"> ${s}</label>`).join('');function save(){fields.forEach(k=>draft[k]=$(k).value);draft.checks=checks.map((_,i)=>$('check'+i).checked);store('tf-draft',draft);$('score').textContent=draft.checks.filter(Boolean).length+'/6 criteria checked'}fields.forEach(k=>{$(k).value=draft[k]||'';$(k).oninput=save});checks.forEach((_,i)=>{$('check'+i).checked=!!draft.checks?.[i];$('check'+i).onchange=save});$('download').onclick=()=>{save();let text='COMMUNICATION EXAM – TOPIC PROPOSAL\n\n'+fields.map(k=>$(k).parentElement.firstChild.textContent+'\n'+draft[k]).join('\n\n')+'\n\nTOPIC CHECK\n'+checks.map((s,i)=>(draft.checks[i]?'[x] ':'[ ] ')+s).join('\n');let url=URL.createObjectURL(new Blob([text],{type:'text/plain'})),a=document.createElement('a');a.href=url;a.download='my-topic-proposal.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};save();render();show('explore');</script><style>@media print{header,nav,footer,#download,#proposal button{display:none}body{background:white}main{padding:0}textarea{border:0;min-height:100px}section.panel{border:0}}</style></html>
